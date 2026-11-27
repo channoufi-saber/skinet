@@ -10,6 +10,9 @@ import { Register } from './features/account/register/register';
 import { authGuard } from './core/guards/auth-guard';
 import { emptyCartGuard } from './core/guards/empty-cart-guard';
 import { CheckoutSuccess } from './features/checkout/checkout-success/checkout-success';
+import { OrderComponent } from './features/orders/order';
+import { OrderDetailedComponent } from './features/orders/order-detailed/order-detailed';
+import { orderCompleteGuard } from './core/guards/order-complete-guard';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -19,8 +22,10 @@ export const routes: Routes = [
   {
     path: 'checkout/success',
     component: CheckoutSuccess,
-    canActivate: [authGuard, emptyCartGuard],
+    canActivate: [authGuard, orderCompleteGuard],
   },
+  { path: 'orders', component: OrderComponent, canActivate: [authGuard] },
+  { path: 'orders/:id', component: OrderDetailedComponent, canActivate: [authGuard] },
   { path: 'account/login', component: Login },
   { path: 'account/register', component: Register },
   { path: 'shop/:id', component: ProductDetailsComponent },
